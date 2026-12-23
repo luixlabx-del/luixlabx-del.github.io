@@ -1,0 +1,56 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1614);--ink:light-dark(#10201c,#e8f0ed);--soft:light-dark(#4d5d58,#a9b8b3);--tint:light-dark(#e3efeb,#16241f);--green:light-dark(#0b6b5a,#0b4c41);--link:light-dark(#0b6b5a,#6fd0b8);--sun:#ffd98a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Roboto,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:4px}
+h1,h2{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,60px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:700}
+h3{font-size:20px;margin:0 0 4px}
+p{margin:0;max-width:62ch}
+.band{padding:clamp(40px,6vw,88px) max(20px,calc((100% - 1160px)/2))}
+.green{background:var(--green);color:#fff}
+.green a{color:#fff}
+.tint{background:var(--tint)}
+.top{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding-block:14px}
+.top a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
+.top a:hover{text-decoration:underline}
+.top .name{font-weight:700;font-size:19px;margin-right:auto}
+.phone{display:block;width:100%;height:auto;border-radius:30px;border:7px solid #08110f;background:#08110f}
+/* Hero: the phone sits in the middle of the app's own dial. */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:32px;padding-block:0;overflow:clip}
+.hero>div:first-child{padding-block:40px 64px;position:relative;z-index:1}
+.hero p{font-size:20px;margin:20px 0 28px;max-width:40ch}
+.soon{display:inline-block;background:var(--sun);color:#10201c;font-weight:700;border-radius:99px;padding:12px 24px}
+.dial{position:relative;display:grid;place-items:center;height:620px}
+.dial svg{position:absolute;width:760px;height:760px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.dial .phone{position:relative;width:290px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;list-style:none;padding:0;margin:32px 0 0}
+.steps b{display:block;font-size:20px;margin-bottom:4px}
+.steps svg{width:44px;height:44px;fill:var(--link);display:block;margin-bottom:12px}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:40px}
+.shots figure{margin:0}
+.shots figcaption{margin-top:18px;color:var(--soft)}
+.shots h3{color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
+.plan{padding:28px;border-radius:20px;background:var(--bg)}
+.plan.pro{background:var(--green);color:#fff}
+.plan ul{margin:14px 0 0;padding-left:20px}
+.plan li{margin:6px 0}
+.facts{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
+details{border-bottom:1px solid var(--tint);padding:6px 0}
+summary{font-weight:700;padding:12px 0;cursor:pointer}
+details p{padding-bottom:16px;color:var(--soft)}
+footer{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:15px}
+.legal{max-width:calc(760px + 40px);margin-inline:auto;padding-inline:20px}
+.legal h2{font-size:26px;margin:40px 0 10px}
+.legal p,.legal ul{margin:0 0 12px}
+.legal .lead{font-size:20px}
+@media(max-width:820px){
+.hero{grid-template-columns:minmax(0,1fr);gap:0}.hero>div:first-child{padding-block:24px 8px}
+.top .name{width:100%}.dial{height:560px}.dial svg{width:700px;height:700px}.dial .phone{width:250px}
+.steps,.two,.facts{grid-template-columns:minmax(0,1fr)}
+.shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}.phone{border-width:5px;border-radius:22px}
+}
